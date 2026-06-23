@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Songo - Version Locale</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="conteneur">
+    <h1>SONGO</h1>
+    <div class="deco"></div>
+
+    <div class="info-joueurs">
+        <div class="boite-joueur j1 actif" id="panneau1">Joueur 1(SUD)<div class="score-affichage" id="score1">Captures : 0</div></div>
+        <div class="boite-joueur j2" id="panneau2">Joueur 2(NORD)<div class="score-affichage" id="score2">Captures : 0</div></div>
+    </div>
+
+    <div class="plateau">
+        <div class="rangee" id="rangeeHaut"></div>
+        <div class="rangee" id="rangeeBas"></div>
+    </div>
+
+    <div class="message-jeu tour-j1" id="zoneMessage">C'est au Joueur 1 de jouer</div>
+    <button onclick="recommencer()">Nouvelle Partie</button>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

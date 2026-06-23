@@ -1,0 +1,35 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;min-height:100vh;display:flex;justify-content:center;align-items:center;background-color:#3e2723;background-image:radial-gradient(ellipse at 20% 50%, #8d6e63 0%, transparent 50%),radial-gradient(ellipse at 80% 50%, #8d6e63 0%, transparent 50%),repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(139,90,43,0.1) 10px, rgba(139,90,43,0.1) 20px),repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(139,90,43,0.1) 10px, rgba(139,90,43,0.1) 20px),linear-gradient(180deg, #4e342e 0%, #3e2723 50%, #2d1b14 100%)}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,183,77,0.05) 40px, rgba(255,183,77,0.05) 42px),repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,183,77,0.05) 40px, rgba(255,183,77,0.05) 42px);pointer-events:none;z-index:0}
+.conteneur{position:relative;z-index:1;background:linear-gradient(180deg, rgba(62,39,35,0.95), rgba(45,27,20,0.95));border-radius:24px;padding:30px 25px;text-align:center;max-width:700px;width:95%;box-shadow:0 20px 60px rgba(0,0,0,0.7),0 0 0 3px #8d6e63,0 0 0 6px #5d4037,0 0 0 9px #3e2723;border:2px solid #a1887f}
+h1{font-size:3em;letter-spacing:10px;margin-bottom:15px;background:linear-gradient(180deg, #ffb74d, #ff8f00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:900}
+.deco{width:200px;height:4px;margin:0 auto 20px;background:repeating-linear-gradient(90deg, #ffb74d 0px, #ffb74d 8px, #8d6e63 8px, #8d6e63 16px, #ff5722 16px, #ff5722 24px);border-radius:2px}
+.info-joueurs{display:flex;justify-content:space-between;gap:12px;margin-bottom:20px}
+.boite-joueur{padding:15px 20px;border-radius:16px;flex:1;font-weight:bold;font-size:1.1em;transition:all 0.4s}
+.j1{background:linear-gradient(135deg, #d84315, #bf360c);border:2px solid #ff8a65;color:#fff}
+.j2{background:linear-gradient(135deg, #4527a0, #311b92);border:2px solid #7c4dff;color:#fff}
+.boite-joueur.actif{box-shadow:0 0 30px rgba(255,183,77,0.9),0 0 60px rgba(255,152,0,0.4);transform:scale(1.06);border-color:#ffb74d}
+.score-affichage{font-size:0.9em;color:#ffcc80;margin-top:5px;background:rgba(0,0,0,0.3);padding:5px 10px;border-radius:20px;display:inline-block}
+.plateau{background:linear-gradient(180deg, #8d6e63, #6d4c41, #5d4037);border-radius:20px;padding:22px 16px;border:6px solid #4e342e;display:inline-block;position:relative;box-shadow:inset 0 3px 15px rgba(0,0,0,0.5),0 8px 30px rgba(0,0,0,0.5)}
+.plateau::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;border-radius:14px;background:repeating-linear-gradient(2deg, transparent, transparent 3px, rgba(255,255,255,0.02) 3px, rgba(255,255,255,0.02) 5px);pointer-events:none}
+.rangee{display:flex;gap:10px;margin:4px 0;position:relative;z-index:1}
+.trou{width:64px;height:64px;border-radius:50%;border:3px solid #3e2723;display:flex;align-items:center;justify-content:center;position:relative;transition:all 0.25s;cursor:pointer;box-shadow:inset 0 4px 10px rgba(0,0,0,0.6),0 2px 4px rgba(0,0,0,0.3);font-size:0.7em;color:#ffcc80;font-weight:bold}
+.trou.zone-j1{background:radial-gradient(circle at 40% 40%, #bf360c, #7a1f00);border-color:#4a1400}
+.trou.zone-j2{background:radial-gradient(circle at 40% 40%, #311b92, #1a0060);border-color:#0d0040}
+.trou.jouable{border-color:#ffb74d;animation:briller 1.2s infinite;box-shadow:inset 0 4px 10px rgba(0,0,0,0.6),0 0 20px rgba(255,183,77,0.7)}
+.trou.jouable:hover{transform:scale(1.14);box-shadow:inset 0 4px 10px rgba(0,0,0,0.6),0 0 35px rgba(255,183,77,1);border-color:#fff}
+.trou.bloque{opacity:0.4;cursor:not-allowed}
+.trou.case-protegee{border-color:#ff1744}
+@keyframes briller{0%,100%{border-color:#ffb74d;box-shadow:inset 0 4px 10px rgba(0,0,0,0.6),0 0 20px rgba(255,183,77,0.7)}50%{border-color:#ff6f00;box-shadow:inset 0 4px 10px rgba(0,0,0,0.6),0 0 35px rgba(255,111,0,0.9)}}
+.graines{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;width:46px;height:46px}
+.une-graine{width:7px;height:7px;background:radial-gradient(circle at 35% 35%, #ffe082, #ff8f00);border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.4)}
+.badge-nb{position:absolute;top:-10px;right:-10px;background:#ffb74d;color:#3e2723;border-radius:50%;width:30px;height:30px;font-size:11px;font-weight:bold;display:flex;align-items:center;justify-content:center;border:2px solid #3e2723;box-shadow:0 2px 6px rgba(0,0,0,0.5)}
+.message-jeu{margin-top:18px;font-size:1.3em;font-weight:bold;min-height:50px;padding:12px 15px;border-radius:14px;line-height:1.4;background:rgba(0,0,0,0.3)}
+.message-jeu.tour-j1{color:#ff8a65}
+.message-jeu.tour-j2{color:#b388ff}
+.message-jeu.alerte{color:#ffb74d}
+.message-jeu.gagne{color:#ffd54f;font-size:1.6em;animation:sautille 0.8s infinite;background:rgba(255,152,0,0.15)}
+@keyframes sautille{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.numero-case{position:absolute;bottom:-18px;font-size:0.6em;color:#aaa}
+button{background:linear-gradient(180deg, #ff8f00, #e65100);color:#fff;border:2px solid #ffb74d;padding:14px 35px;font-size:1.1em;border-radius:30px;cursor:pointer;margin-top:12px;font-weight:bold;letter-spacing:1px;transition:all 0.3s;box-shadow:0 4px 15px rgba(230,81,0,0.4)}
+button:hover{background:linear-gradient(180deg, #ffa726, #f57c00);transform:translateY(-3px);box-shadow:0 8px 25px rgba(230,81,0,0.6)}
